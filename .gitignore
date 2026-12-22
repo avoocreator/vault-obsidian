@@ -1,0 +1,13 @@
+# Obsidian config, plugins, cache & workspace state (repo is public)
+.obsidian/
+.trash/
+
+# Private notes
+04-Diary/
+
+# Secrets & OS files
+.env
+*.env
+Thumbs.db
+Desktop.ini
+.DS_Store
