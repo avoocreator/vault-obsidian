@@ -384,3 +384,292 @@ Tahapan instalasi:
 >Extensions bersifat opsional. Untuk mulai belajar HTML, kita tidak harus memasang semuanya.
 
 ---
+## 2.5 Struktur Folder Proyek
+Dalam pengembangan website, file sebaiknya disusun secara terorganisir.
+
+Misalnya kita membuat proyek bernama ```belajar-html```.
+
+**==🔴Struktur foldernya :==**
+```
+belajar-html/
+|
++-- index.html
+|
++-- pages/
+|   +-- about.html
+|   +-- contact.html
+|
++-- assets/
+|   +-- images/
+|   |   +-- logo.png
+|   |   +-- profile.jpg
+|   |
+|   +-- audio/
+|   +-- video/
+|
++-- css/
+|   +-- style.css
+|
++-- js/
+    +-- script.js
+```
+
+**==🔵Fungsi setiap bagian :==**
+
+| **File atau Folder** | **Kegunaan**     |
+| -------------------- | ---------------- |
+| ```index.html```     | Halaman utama    |
+| ```pages/```         | Halaman tambahan |
+| ```assets/```        | Resource proyek  |
+| ```images/```        | File gambar      |
+| ```audio/```         | File audio       |
+| ```video/```         | File video       |
+| ```css/```           | Stylesheet       |
+| ```js/```            | JavaScript       |
+>[!note] Mengapa struktur folder penting ?
+>Struktur folder yang baik mempermudah pencarian file, mengurangi kesalahan path, dan emmudahkan maintenance ketika proyek semakin besar.
+
+---
+## 2.6 Mengenal *File Path*
+*Path* merupakan alamat yang digunakan untuk menemukan suatu file.
+Dalam HTML, terdapat dua bentuk yang sering digunakan.
+
+### A. *Relative Path*
+*Relative path* merupakan alamat file berdasarkan lokasi dokumen saat ini.
+```html
+<img src="assets/images/logo.png" alt="Logo">
+```
+Jika file HTML berada di folder utama proyek, browser akan mencar gambar dalam folder ```assets/images```.
+
+**==🔵Contoh lain :==**
+```html
+<img
+    src="https://example.com/images/logo.png"
+    alt="Contoh gambar"
+>
+```
+
+### B. *Absolute URL*
+*Absolute URL* merupakan alamat lengkap menuju suatu source.
+```html
+<img
+    src="https://example.com/images/logo.png"
+    alt="Contoh gambar"
+>
+```
+
+**==🟣Perbandingan==**
+
+| ***Relative Path***                 | **Absolute URL***                          |
+| ----------------------------------- | ------------------------------------------ |
+| Berdasarkan lokasi dokumen          | Menggunakan alamat lengkap                 |
+| Umumnya digunakan untuk file proyek | Umumnya digunakan untuk resource eksternal |
+| Contoh ```images/logo.png```        | Contoh ```https://example.com/logo.png```  |
+
+---
+## 2.7 Membuat File HTML Pertama
+Sekarang kita mulai praktik.
+Buat folder bernama :
+```
+belajar.html/
+```
+Kemudian buka folder tersebut menggunakan VS Code.
+Buat file :
+```
+index.html
+```
+Masukkan kode berikut :
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Website Pertamaku</title>
+</head>
+<body>
+
+    <h1>Hello World!</h1>
+
+    <p>
+        Ini adalah website pertama saya
+        menggunakan HTML.
+    </p>
+
+</body>
+</html>
+```
+Simpan file menggunakan ```Ctrl + s```.
+
+---
+## 2.8 Menjalankan HTML di Browser.
+Ada dua metode utama untuk menjalankan dokumen HTML sederhana.
+**==🟢Metode 1 - Membuka File Langsung==**
+1. Buka folder proyek.
+2. Cari ```index.html```.
+3. Klik dua kali file tersebut.
+4. Browser akan membuka halaman.
+
+Browser akan menggunakan alamat lokal dengan skema `file://`.
+
+**==🟠Metode 2 - Menggunakan Live Server==**
+1. Buka proyek melalui VS Code.
+2. Pasang extensions `Live Server`.
+3. Klik kanan `index.html`.
+4. Pilih `Open with Live Server`.
+
+Browser akan membuka alamat lokal seperti ini :
+```
+https://127.0.0.1:5500/
+```
+
+**==🔴Perbandingan==**
+
+| **Aspek**          | **File Langsung** | **Live Server**                     |
+| ------------------ | ----------------- | ----------------------------------- |
+| Menggunakan server | Tidak             | Ya                                  |
+| Alamat             | `file://`         | `https://localhost`                 |
+| Auto Reload        | Tidak otomatis    | Ya                                  |
+| Cocok untuk        | HTML Sederhana    | Development                         |
+| Internet           | Tidak diperlukan  | Tidak diperlukan untuk proyek lokal |
+
+---
+## 2.9 *Browser Developer Tools*
+*Developer Tools* merupakan sekumpulan alat bawaan browser yang digunakan untuk memeriksa dan menganalisis website.
+**==🔵Cara membukanya :==**
+- Tekan `F12`.
+- Tekan `Ctrl + Shift + I`.
+- Klik kanan halaman lalu pilih `Inspect`.
+![[Pasted image 20261223125009.png]]**==🟡Panel Utama==**
+
+| **Panel**   | **Fungsi**                               |
+| ----------- | ---------------------------------------- |
+| Elements    | Memeriksa struktur DOM dan CSS           |
+| Console     | Melihat pesan dan menjalankan JavaScript |
+| Source      | Memeriksa source code                    |
+| Network     | Memeriksa request dan resource           |
+| Application | Memeriksa storage dan aplikasi web       |
+| Performance | Menganalisis performa                    |
+Sebagai contoh, ketika kamu membuka panel Elements, kamu dapat melihat struktur HTML, yang sedang diproses browser.
+Kamu juga dapat mengubah teks atau atribut elemen secara langsung untuk eksperimen.
+Perlu diingat bahwa perubahan sementara di DevTools tidak otomatis mengubah file HTML asli di VS Code.
+
+---
+## 2.10 HTML Validator dan Dokumentasi
+Dalam pengembangan web, kode tidak cukup hanya bisa ditampilkan. Kita juga perlu memastikan dokumen sesuai dengan standar HTML.
+**==🟢HTML Validator==**
+Validator merupakan alat untuk memeriksa validitas dokumen HTML.
+Salah satu alat yang dapat digunakan adalah `W3C Markup Validation Service`.
+Validator membantu menemukan kesalahan seperti :
+- Kesalahan struktur.
+- Kesalahan nesting.
+- Atribut yang tidak sesuai.
+- Penggunaan elemen yang tidak valid.
+
+**==🟡Dokumentasi Referensi==**
+
+| **Sumber**      | **Kegunaan**         |
+| --------------- | -------------------- |
+| `MDN Web Docs`  | Panduan HTML         |
+| `WHATWG`        | Spesifikasi HTML     |
+| `Can I Use`     | Kompabilitas browser |
+| `W3C Validator` | Validasi dokumen     |
+
+---
+# BAB 3 - STRUKTUR DASAR DOKUMEN HTML
+---
+## 3.1 Anatomi Struktur Dokumen HTML
+Dokumen HTML memiliki struktur hirarkis yang digunakan browser untuk memahami isi dan susunan sebuah halaman web.
+struktur ini terdiri dari beberapa bagian utama :
+- DOCTYPE : deklarasi tipe dokumen.
+- HTML : elemen akar dokumen.
+- head : bagian metadata dokumen.
+- BODY : bagian konten utama halaman.
+
+**==🔴Contoh dokumen HTML==**
+```html
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Belajar HTML</title>
+</head>
+
+<body>
+
+    <h1>Selamat Datang</h1>
+
+    <p>
+        Ini adalah halaman HTML pertama saya.
+    </p>
+
+</body>
+
+</html>
+```
+
+**==🟢Visualisasi Struktur Dokumen==**
+```
+HTML DOCUMENT
+│
+├── DOCTYPE
+│
+└── HTML
+    │
+    ├── HEAD
+    │   │
+    │   ├── META CHARSET
+    │   ├── META VIEWPORT
+    │   └── TITLE
+    │
+    └── BODY
+        │
+        ├── H1
+        │
+        └── P
+```
+
+**==🔵Penjelasan Setiap Bagian==**
+1. **DOCTYPE**
+   Deklarasi yang memberitahukan browser bahwa dokumen menggunakan standar HTML modern.
+2. **HTML**
+   Elemen akar yang menjadi induk dari seluruh elemen utama dokumen.
+3. **HEAD**
+   Bagian yang menyimpan metadata, judul konten, dan referensi resource pendukung.
+4. **BODY**
+   Bagian yang menampung konten utama halaman web.
+Perlu dipahami bawah struktur tersebut merupakan susunan konseptual. Dalam HTML, beberapa elemen dapat dihilangkan secara opsional dalam kondisi tertentu, tetapi untuk pembelajaran pengembangan profesional, sebaiknya kita menulis struktur secara eksplisit.
+---
+## 3.2 Deklarasi DOCTYPE
+DOCTYPE merupakan singkatan dari *Document Type Declaration*.
+DOCTYPE adalah deklarasi yang ditempatkan pada awal dokumen HTML untuk memberi tahu browser mengenai jenis dokumen yang sedang diproses.
+
+Dalam HTML modern, deklarasi yang digunakan adalah :
+```html
+<!DOCTYPE html>
+```
+Deklarasi tersebut harus ditempatkan sebelum elemen `<html>`.
+
+**==🟢Contoh==**
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <title>Website Saya</title>
+</head>
+<body>
+    <h1>Hello World</h1>
+</body>
+</html>
+```
+
+**Mengapa DOCTYPE Penting ?**
+Browser memiliki beberapa mode pemrosesan dokumen yang berkaitan dengan kompabilitas terhadap website lama.
+Tiga mode yang perlu diketahui :
+1. **Standards Mode**
+   Browser memproses dokumen menggunakan perilaku standar web modern.
+2. 
